@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Atharv Soni | Portfolio</title>
+
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #6ee7b7, #93c5fd);
+    background-size: 400% 400%;
+    animation: bgMove 15s ease infinite;
+    min-height: 100vh;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* HEADER */
+header{
+    text-align: center;
+    padding: 60px 20px 40px;
+    color: white;
+}
+
+.profile-pic{
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    margin-top: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+header h1{
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+header p{
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* TABS */
+.tabs{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: -10px;
+    flex-wrap: wrap;
+}
+
+.tabs button{
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #4f46e5;
+    background: white;
+    transition: all 0.35s ease;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.tabs button:hover{
+    background: #4f46e5;
+    color: white;
+    transform: translateY(-4px);
+}
+
+.tabs button.active{
+    background: #4f46e5;
+    color: white;
+}
+
+/* CONTENT CARD */
+.content{
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    display: none;
+    animation: slideFade 0.6s ease forwards;
+}
+
+@keyframes slideFade{
+    from{
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.content h2{
+    color: #4f46e5;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.content p, li{
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* SKILLS LIST */
+ul li{
+    padding: 8px 0;
+}
+
+/* CONTACT */
+.contact p{
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+/* FOOTER */
+footer{
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    color: #e5e7eb;
+    font-size: 14px;
+    margin-top: 50px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    header h1{ font-size: 26px; }
+    .profile-pic{ width:130px; height:130px; }
+    .content{ margin: 25px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Atharv Soni</h1>
+    <img src="Atharv Soni.jpg" class="profile-pic">
+    <p>Student | Web Developer | Programmer</p>
+</header>
+
+<div class="tabs">
+    <button class="active" onclick="openTab('about',this)">About</button>
+    <button onclick="openTab('skills',this)">Skills</button>
+    <button onclick="openTab('contact',this)">Contact</button>
+</div>
+
+<div id="about" class="content">
+    <h2>About Me</h2>
+    <p>
+        I am <strong>Atharv Soni</strong>, a passionate student learning web development and programming.
+        I love building visually attractive, smooth, and responsive websites.
+        I am constantly improving my skills and aiming to become a professional developer.
+    </p>
+</div>
+
+<div id="skills" class="content">
+    <h2>My Skills</h2>
+    <ul>
+        <li>HTML5 – Clean & semantic structure</li>
+        <li>CSS3 – Animations & responsive design</li>
+        <li>C Programming – Strong logic</li>
+        <li>JavaScript – Basic interactivity</li>
+    </ul>
+</div>
+
+<div id="contact" class="content contact">
+    <h2>Contact Me</h2>
+    <p>📧 Email: <strong>asgamer662@gmail.com</strong></p>
+    <p>📱 Mobile: <strong>7558446426</strong></p>
+</div>
+
+<footer>
+    © 2025 Atharv Soni | Built with 💙
+</footer>
+
+<script>
+function openTab(tabId, btn){
+    let contents = document.querySelectorAll('.content');
+    let buttons = document.querySelectorAll('.tabs button');
+
+    contents.forEach(c => c.style.display = "none");
+    buttons.forEach(b => b.classList.remove("active"));
+
+    document.getElementById(tabId).style.display = "block";
+    btn.classList.add("active");
+}
+
+/* DEFAULT TAB */
+document.getElementById("about").style.display = "block";
+</script>
+
+</body>
+</html>
